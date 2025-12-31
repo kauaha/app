@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>洗衣机预约</title>
+  <title>洗衣机预约系统</title>
   <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 自定义 Tailwind 配置 -->
@@ -14,6 +14,10 @@
           colors: {
             primary: '#3B82F6', // 更鲜艳的蓝色
             'primary-dark': '#2563EB',
+            'washer-available': '#10B981',
+            'washer-unavailable': '#EF4444',
+            'washer-inuse': '#F59E0B',
+            'washer-maintenance': '#6B7280',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -22,57 +26,87 @@
       },
     }
   </script>
+  <style>
+    .washer-card {
+      transition: all 0.3s ease;
+    }
+    .washer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .washer-card.selected {
+      border: 2px solid #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .washer-state-available {
+      background-color: #10B981;
+    }
+    .washer-state-inuse {
+      background-color: #F59E0B;
+    }
+    .washer-state-maintenance {
+      background-color: #6B7280;
+    }
+    .washer-state-unavailable {
+      background-color: #EF4444;
+    }
+  </style>
 </head>
 <body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl overflow-hidden">
     <!-- 头部 -->
     <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white">
-      <h1 class="text-2xl font-bold text-center">洗衣机预约</h1>
+      <h1 class="text-2xl font-bold text-center">洗衣机预约系统</h1>
       <p class="text-sm text-blue-100 mt-1 text-center">智能预约，避免排队</p>
     </div>
 
+    <!-- 洗衣房切换 -->
+    <div class="p-4 bg-gray-50 border-b">
+      <div class="flex justify-center space-x-4">
+        <button id="switchTo2nd" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">2号楼</button>
+        <button id="switchTo3rd" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">3号楼</button>
+      </div>
+    </div>
+
     <!-- 表单 -->
-    <form id="snatchForm" class="p-6 space-y-6">
-      <!-- Token 输入 -->
-      <div>
-        <label for="token" class="block text-sm font-medium text-gray-700 mb-1">
-          用户 Token
-        </label>
-        <div class="relative">
-          <input
-            type="text"
-            id="token"
-            name="token"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition duration-200"
-            placeholder="请输入授权凭证"
-            required
-          />
-          <div class="absolute inset-y-0 right-3 flex items-center text-gray-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
+    <div class="p-6 space-y-6">
+      <!-- Token 和桶编号输入 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="token" class="block text-sm font-medium text-gray-700 mb-1">
+            用户 Token
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="token"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition duration-200"
+              placeholder="请输入授权凭证"
+            />
+            <div class="absolute inset-y-0 right-3 flex items-center text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 桶编号输入 -->
-      <div>
-        <label for="bucketNumber" class="block text-sm font-medium text-gray-700 mb-1">
-          洗衣机编号
-        </label>
-        <div class="relative">
-          <input
-            type="text"
-            id="bucketNumber"
-            name="bucketNumber"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition duration-200"
-            placeholder="请输入洗衣机编号"
-            required
-          />
-          <div class="absolute inset-y-0 right-3 flex items-center text-gray-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+        <div>
+          <label for="bucketNumber" class="block text-sm font-medium text-gray-700 mb-1">
+            桶编号
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="bucketNumber"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition duration-200"
+              placeholder="请输入桶编号"
+            />
+            <div class="absolute inset-y-0 right-3 flex items-center text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -84,9 +118,7 @@
         </label>
         <select
           id="way"
-          name="way"
           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white focus:outline-none transition duration-200"
-          required
         >
           <option value="QUICK_WASH">快速洗 (23分钟) ￥2.63</option>
           <option value="GENERAL">标准洗 (40分钟) ￥3.5</option>
@@ -98,13 +130,12 @@
       <!-- 排除列表 -->
       <div>
         <label for="excludeList" class="block text-sm font-medium text-gray-700 mb-1">
-          不抢的机号（逗号分隔）
+          不抢的机号（逗号分隔，如：3,9）
         </label>
         <div class="relative">
           <input
             type="text"
             id="excludeList"
-            name="excludeList"
             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition duration-200"
             placeholder="如：3,9"
           />
@@ -116,24 +147,30 @@
         </div>
       </div>
 
-      <!-- 提交按钮 -->
-      <button
-        type="submit"
-        class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-3 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md flex items-center justify-center"
-      >
-        <span id="buttonText">立即预约</span>
-        <svg
-          id="loadingSpinner"
-          class="hidden animate-spin ml-2 h-5 w-5 text-white"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
+      <!-- 洗衣机列表 -->
+      <div id="washersContainer" class="mt-6">
+        <h3 class="text-lg font-medium text-gray-800 mb-3">洗衣机状态</h3>
+        <div id="washersList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+          <!-- 洗衣机会动态加载到这里 -->
+        </div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-4">
+        <button
+          id="snatchSelectedBtn"
+          class="flex-1 bg-primary hover:bg-primary-dark text-white font-medium py-3 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md"
         >
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
-      </button>
-    </form>
+          抢选中洗衣机
+        </button>
+        <button
+          id="snatchAllBtn"
+          class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-md"
+        >
+          一键抢全部（含排队）
+        </button>
+      </div>
+    </div>
 
     <!-- 结果提示 -->
     <div id="result" class="p-4 text-center text-lg"></div>
@@ -146,39 +183,272 @@
     document.getElementById('way').value = getCookie('way') || 'GENERAL';
     document.getElementById('excludeList').value = getCookie('excludeList') || '';
 
-    document.getElementById('snatchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    // 保存到 cookie 的函数
+    function saveToCookies() {
+      setCookie('token', document.getElementById('token').value, 365);
+      setCookie('bucketNumber', document.getElementById('bucketNumber').value, 365);
+      setCookie('way', document.getElementById('way').value, 365);
+      setCookie('excludeList', document.getElementById('excludeList').value, 365);
+    }
+
+    // 添加事件监听器，当输入值改变时立即保存到cookies
+    document.getElementById('token').addEventListener('input', saveToCookies);
+    document.getElementById('bucketNumber').addEventListener('input', saveToCookies);
+    document.getElementById('way').addEventListener('change', saveToCookies);
+    document.getElementById('excludeList').addEventListener('input', saveToCookies);
+
+    // 页面加载完成后自动加载洗衣机状态（如果token存在）
+    window.addEventListener('load', () => {
+      if (document.getElementById('token').value) {
+        loadWashers();
+      }
+    });
+
+    // 加载洗衣机列表
+    async function loadWashers() {
+      const token = document.getElementById('token').value;
+      if (!token) {
+        showMessage('请先输入token', 'error');
+        return;
+      }
+
+      saveToCookies();
+
+      try {
+        const formData = new FormData();
+        formData.append('token', token);
+
+        const resp = await fetch('/get_washers', { method: 'POST', body: formData });
+        const result = await resp.json();
+
+        if (result.success) {
+          displayWashers(result.data);
+        } else {
+          showMessage(result.msg || '获取洗衣机列表失败', 'error');
+        }
+      } catch (err) {
+        showMessage('网络异常，请重试', 'error');
+      }
+    }
+
+    // 洗衣房切换功能
+    document.getElementById('switchTo2nd').addEventListener('click', async () => {
+      const token = document.getElementById('token').value;
+      if (!token) {
+        showMessage('请先输入token', 'error');
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('token', token);
+        formData.append('building', '2');
+
+        const resp = await fetch('/switch_dormitory', { method: 'POST', body: formData });
+        const result = await resp.json();
+
+        if (result.success) {
+          showMessage('已切换到2号楼洗衣房', 'success');
+          // 切换后自动加载洗衣机状态并重启自动刷新
+          setTimeout(() => {
+            loadWashers();
+            // 重启自动刷新以确保在新的洗衣房继续刷新
+            if (refreshInterval) {
+              clearInterval(refreshInterval);
+            }
+            startAutoRefresh();
+          }, 1000); // 延迟1秒以确保切换完成
+        } else {
+          showMessage(result.msg || '切换失败', 'error');
+        }
+      } catch (err) {
+        showMessage('网络异常，请重试', 'error');
+      }
+    });
+
+    document.getElementById('switchTo3rd').addEventListener('click', async () => {
+      const token = document.getElementById('token').value;
+      if (!token) {
+        showMessage('请先输入token', 'error');
+        return;
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('token', token);
+        formData.append('building', '3');
+
+        const resp = await fetch('/switch_dormitory', { method: 'POST', body: formData });
+        const result = await resp.json();
+
+        if (result.success) {
+          showMessage('已切换到3号楼洗衣房', 'success');
+          // 切换后自动加载洗衣机状态并重启自动刷新
+          setTimeout(() => {
+            loadWashers();
+            // 重启自动刷新以确保在新的洗衣房继续刷新
+            if (refreshInterval) {
+              clearInterval(refreshInterval);
+            }
+            startAutoRefresh();
+          }, 1000); // 延迟1秒以确保切换完成
+        } else {
+          showMessage(result.msg || '切换失败', 'error');
+        }
+      } catch (err) {
+        showMessage('网络异常，请重试', 'error');
+      }
+    });
+
+    // 自动刷新定时器
+    let refreshInterval = null;
+
+    // 启动自动刷新（如果token存在）
+    function startAutoRefresh() {
+      if (refreshInterval) {
+        clearInterval(refreshInterval);
+      }
+
+      if (document.getElementById('token').value) {
+        refreshInterval = setInterval(() => {
+          if (document.getElementById('token').value) {
+            loadWashers();
+          } else {
+            // 如果token为空，停止自动刷新
+            clearInterval(refreshInterval);
+            refreshInterval = null;
+          }
+        }, 30000); // 30秒刷新一次
+      }
+    }
+
+    // 页面加载完成后自动加载洗衣机状态（如果token存在）并启动自动刷新
+    window.addEventListener('load', () => {
+      if (document.getElementById('token').value) {
+        loadWashers();
+        startAutoRefresh();
+      }
+    });
+
+    // 监听token变化，当token输入后开始自动刷新
+    document.getElementById('token').addEventListener('input', function() {
+      if (this.value && !refreshInterval) {
+        loadWashers();
+        startAutoRefresh();
+      } else if (!this.value && refreshInterval) {
+        // 如果清空了token，停止自动刷新
+        clearInterval(refreshInterval);
+        refreshInterval = null;
+      }
+    });
+
+    // 显示洗衣机列表
+    function displayWashers(washers) {
+      const washersList = document.getElementById('washersList');
+      washersList.innerHTML = '';
+
+      washers.forEach(washer => {
+        const washerCard = document.createElement('div');
+        washerCard.className = 'washer-card bg-white border rounded-lg p-3 shadow-sm cursor-pointer';
+        washerCard.dataset.washId = washer.washId;
+        washerCard.dataset.number = washer.washroomNumber;
+
+        // 根据状态设置颜色
+        let stateClass = '';
+        let stateText = '';
+        if (washer.stateName === '可用') {
+          stateClass = 'washer-state-available';
+          stateText = '可用';
+        } else if (washer.stateName.includes('中')) {
+          stateClass = 'washer-state-inuse';
+          stateText = washer.stateName;
+        } else if (washer.stateName === '维护中') {
+          stateClass = 'washer-state-maintenance';
+          stateText = '维护中';
+        } else {
+          stateClass = 'washer-state-unavailable';
+          stateText = washer.stateName;
+        }
+
+        washerCard.innerHTML = `
+          <div class="flex justify-between items-center mb-1">
+            <span class="font-medium">${washer.washroomNumber}</span>
+            <span class="text-xs px-2 py-1 rounded-full text-white ${stateClass}">${stateText}</span>
+          </div>
+          <div class="text-xs text-gray-500 truncate">${washer.washAllInfo}</div>
+          ${washer.remainTime > 0 ? `<div class="text-xs text-blue-500 mt-1">剩余: ${washer.remainTime}分钟</div>` : ''}
+        `;
+
+        washerCard.addEventListener('click', () => {
+          washerCard.classList.toggle('selected');
+        });
+
+        washersList.appendChild(washerCard);
+      });
+    }
+
+    // 获取选中的洗衣机
+    function getSelectedWashers() {
+      const selectedCards = document.querySelectorAll('#washersList .washer-card.selected');
+      return Array.from(selectedCards).map(card => parseInt(card.dataset.number));
+    }
+
+    // 抢选中洗衣机
+    document.getElementById('snatchSelectedBtn').addEventListener('click', async () => {
+      const selectedWashers = getSelectedWashers();
+      if (selectedWashers.length === 0) {
+        showMessage('请先选择要抢的洗衣机', 'error');
+        return;
+      }
+
+      await performSnatch(false, 'available', selectedWashers.join(','));
+    });
+
+    // 一键抢全部（含排队）
+    document.getElementById('snatchAllBtn').addEventListener('click', async () => {
+      await performSnatch(true, 'all');
+    });
+
+    // 执行抢单
+    async function performSnatch(snatchAll, snatchMode, selectedWashers = '') {
       const token = document.getElementById('token').value;
       const bucketNumber = document.getElementById('bucketNumber').value;
       const way = document.getElementById('way').value;
       const excludeList = document.getElementById('excludeList').value;
 
-      // 保存到 cookie
-      setCookie('token', token, 365);
-      setCookie('bucketNumber', bucketNumber, 365);
-      setCookie('way', way, 365);
-      setCookie('excludeList', excludeList, 365);
+      if (!token || !bucketNumber || !way) {
+        showMessage('请填写所有字段', 'error');
+        return;
+      }
 
-      const button = document.querySelector('button[type="submit"]');
-      const buttonText = document.getElementById('buttonText');
-      const loadingSpinner = document.getElementById('loadingSpinner');
+      saveToCookies();
 
-      // 显示加载状态
-      buttonText.textContent = '处理中...';
-      loadingSpinner.classList.remove('hidden');
+      let button;
+      if (!snatchAll) {
+        button = document.getElementById('snatchSelectedBtn');
+      } else {
+        button = document.getElementById('snatchAllBtn');
+      }
+
+      const originalText = button.textContent;
       button.disabled = true;
+      button.textContent = '处理中...';
 
       const resultDiv = document.getElementById('result');
       resultDiv.innerHTML = '';
 
-      // 发送请求
-      const formData = new FormData();
-      formData.append('token', token);
-      formData.append('bucketNumber', bucketNumber);
-      formData.append('way', way);
-      formData.append('excludeList', excludeList);
-
       try {
+        const formData = new FormData();
+        formData.append('token', token);
+        formData.append('bucketNumber', bucketNumber);
+        formData.append('way', way);
+        formData.append('excludeList', excludeList);
+        formData.append('snatchAll', snatchAll.toString());
+        formData.append('snatchMode', snatchMode);
+        if (!snatchAll && selectedWashers) {
+          formData.append('selectedWashers', selectedWashers);
+        }
+
         const resp = await fetch('/snatch', { method: 'POST', body: formData });
         const result = await resp.json();
 
@@ -190,21 +460,41 @@
 
         // 重置按钮状态
         setTimeout(() => {
-          buttonText.textContent = '立即预约';
-          loadingSpinner.classList.add('hidden');
           button.disabled = false;
+          button.textContent = originalText;
         }, 2000);
       } catch (err) {
         resultDiv.innerHTML = `<div class="text-red-600 flex items-center justify-center"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>网络异常，请重试</div>`;
 
         // 重置按钮状态
         setTimeout(() => {
-          buttonText.textContent = '立即预约';
-          loadingSpinner.classList.add('hidden');
           button.disabled = false;
+          button.textContent = originalText;
         }, 2000);
       }
-    });
+    }
+
+    // 显示消息
+    function showMessage(msg, type) {
+      const resultDiv = document.getElementById('result');
+      let icon = '';
+      let color = '';
+
+      if (type === 'success') {
+        icon = '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+        color = 'text-green-600';
+      } else {
+        icon = '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+        color = 'text-red-600';
+      }
+
+      resultDiv.innerHTML = `<div class="${color} flex items-center justify-center">${icon}${msg}</div>`;
+
+      // 3秒后清除消息
+      setTimeout(() => {
+        resultDiv.innerHTML = '';
+      }, 3000);
+    }
 
     // 简单的 Cookie 操作函数
     function setCookie(name, value, days) {
