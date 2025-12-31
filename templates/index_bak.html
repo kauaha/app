@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抢洗衣机</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+  <div class="bg-white shadow-lg rounded-2xl p-8 max-w-md w-full">
+    <h1 class="text-2xl font-bold text-center mb-6">抢洗衣机</h1>
+    <form id="snatchForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Token</label>
+        <input type="text" id="token" name="token" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-primary focus:border-primary p-2" placeholder="请输入你的 Token">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">桶编号</label>
+        <input type="text" id="bucketNumber" name="bucketNumber" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-primary focus:border-primary p-2" placeholder="请输入桶编号">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">方式</label>
+        <select id="way" name="way" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-primary focus:border-primary p-2">
+          <option value="QUICK_WASH">快速洗(QUICK_WASH)</option>
+          <option value="GENERAL">普通洗(GENERAL)</option>
+          <option value="LONG_WASH">强力洗(LONG_WASH)</option>
+          <option value="DEHY">脱水(DEHY)</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full bg-primary  font-semibold py-2 rounded-lg hover:bg-primary-dark transition">抢洗衣机</button>
+    </form>
+    <div id="result" class="mt-4 text-center text-lg"></div>
+  </div>
+
+  <script>
+    // 页面加载时恢复保存的 cookie
+    document.getElementById('token').value = getCookie('token') || '';
+    document.getElementById('bucketNumber').value = getCookie('bucketNumber') || '';
+    document.getElementById('way').value = getCookie('way') || 'GENERAL';
+
+    document.getElementById('snatchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = document.getElementById('token').value;
+      const bucketNumber = document.getElementById('bucketNumber').value;
+      const way = document.getElementById('way').value;
+
+      // 保存到 cookie
+      setCookie('token', token, 365);
+      setCookie('bucketNumber', bucketNumber, 365);
+      setCookie('way', way, 365);
+
+      // 显示加载状态
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '⏳ 抢单中，请稍候...';
+
+      // 发送请求
+      const formData = new FormData();
+      formData.append('token', token);
+      formData.append('bucketNumber', bucketNumber);
+      formData.append('way', way);
+
+      try {
+        const resp = await fetch('/snatch', { method: 'POST', body: formData });
+        const result = await resp.json();
+        resultDiv.innerHTML = result.success ?
+          `<span class='text-green-600'>✅ ${result.msg}</span>` :
+          `<span class='text-red-600'>❌ ${result.msg}</span>`;
+      } catch (err) {
+        resultDiv.innerHTML = `<span class='text-red-600'>❌ 网络错误，请重试</span>`;
+      }
+    });
+
+    // 简单的 Cookie 操作函数
+    function setCookie(name, value, days) {
+      const d = new Date();
+      d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+      document.cookie = `${name}=${encodeURIComponent(value)};expires=${d.toUTCString()};path=/`;
+    }
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+  </script>
+</body>
+</html>
