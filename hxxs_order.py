@@ -32,5 +32,5 @@ if __name__ == '__main__':
     token = 'ssqYBnQ2%2F1hSVp5TvOwXbsrZTQ4WMa6TPh6pnSQ7zFgclImcZwTMVY1rNmrLn0jyfqCs%2FkOeoAcDnRJBlQbjplxtxzk%2FV9RrgSBokIDHX%2F%2BTWj2%2FduRfgFZoUSimS%2FHSY6nZbkkX3ZCgtI%2BMeEENKvV%2FFDjNYCkOmHONXJPuke1W%2BaGaen8vQzmI4X7yuCe1Z359Ddiv1MfI7n3nvVvv%2B%2B4llUPoQRo2ShIqAEFtEafsAXioEMxhRx4OfVyXfTMdYRlBsI8sj4bpCpkQ7T0iIEuywrX%2BfdfwH7Xpqg0qV%2F7d4TzXlBf49eqeakm76lZomKcDp%2Bbz3mTCDnDTUqdvOQ%3D%3D'
     bucketNumber = '0003328992'
     # 解码 JWT (无密钥解码)
-    # print(grab_orders(washId=8050,token=token,bucketNumber=bucketNumber,channel=2))
+    print(grab_orders(washId=8050,token=token,bucketNumber=bucketNumber,channel=2))
     # print(grab_orders(washId=8018,token=token,bucketNumber=bucketNumber,channel=3))
