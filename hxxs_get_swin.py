@@ -14,7 +14,6 @@ def swin_room(token,
               dormitoryNo=118,
               sex='',
               graduationYear=2027,
-              # nickname='hx_q8xxpu6hkvh3'
               nickname='hx_q8xxpu6hkvh3'
               ):
 
@@ -43,14 +42,8 @@ def swin_room(token,
 
 data2dormitory = {
     'id': 1666260,
-    # "id": 1524912,
     'sex': 1,
     'graduationYear': 2027,
-    # 'communityId': '10136',
-    # 'floorRoomId': '',
-    # 'random': '',
-    # 'nickname': 'hx_q8xxpu6hkvh3',
-    # 'communityName': '华南农业大学',
     'dormitoryId': '2676',
     'dormitoryName': '2号楼',
     'floorId': '15411',
@@ -60,14 +53,8 @@ data2dormitory = {
 
 data3dormitory={
   "id": 1666260,
-  # "id": 1524912, # need
   "sex": 1,
   "graduationYear": 2027,
-  # "communityId": "10136",
-  # "floorRoomId": "",
-  # "random": "",
-  # "nickname": "hx_q8xxpu6hkvh3",
-  # "communityName": "华南农业大学",
   "dormitoryId": 2673,
   "dormitoryName": "3号楼",
   "floorId": 15402,
@@ -103,5 +90,3 @@ if __name__ == '__main__':
     token = 'ssqYBnQ2%2F1hSVp5TvOwXbsrZTQ4WMa6TPh6pnSQ7zFgclImcZwTMVY1rNmrLn0jyfqCs%2FkOeoAcDnRJBlQbjplxtxzk%2FV9RrgSBokIDHX%2F%2BTWj2%2FduRfgFZoUSimS%2FHSY6nZbkkX3ZCgtI%2BMeEENKvV%2FFDjNYCkOmHONXJPuke1W%2BaGaen8vQzmI4X7yuCe1Z359Ddiv1MfI7n3nvVvv%2B%2B4llUPoQRo2ShIqAEFtEafsAXioEMxhRx4OfVyXfTMdYRlBsI8sj4bpCpkQ7T0iIEuywrX%2BfdfwH7Xpqg0qV%2F7d4TzXlBf49eqeakm76lZomKcDp%2Bbz3mTCDnDTUqdvOQ%3D%3D'
     bucketNumber = '0003328992'
     url = 'https://hxxs.mrrac.com/user/saveUserSelf?obj=%7B%22id%22%3A1666260%2C%22sex%22%3A1%2C%22graduationYear%22%3A2027%2C%22communityId%22%3A%2210136%22%2C%22floorRoomId%22%3A%22%22%2C%22random%22%3A%22%22%2C%22nickname%22%3A%22hx_q8xxpu6hkvh3%22%2C%22communityName%22%3A%22%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%22%2C%22dormitoryId%22%3A%222673%22%2C%22dormitoryName%22%3A%223%E5%8F%B7%E6%A5%BC%22%2C%22floorId%22%3A%2215402%22%2C%22floorName%22%3A%221%E5%B1%82%22%2C%22dormitoryNo%22%3A%22118%22%7D'
-    # print(swin_room(token,**data3dormitory))
-    # print(swin_room(token,**data2dormitory))
