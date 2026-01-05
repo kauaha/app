@@ -150,3 +150,5 @@ Burp Suite 的强项（大脑）：
 10. 如果想自己爬虫接口（这跟浏览器的F12差不多）：
 
 ![image-20260105162952445](assets/image-20260105162952445.png)
+
+教程来源 https://www.52pojie.cn/forum.php?mod=viewthread&tid=1849166&extra=page%3D1&page=2，我这里对该教程进行原理解释和新版本实践
